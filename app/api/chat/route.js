@@ -72,6 +72,7 @@ export async function POST(req) {
       2. Jos asiakas kysyy tuotteista, hinnoista tai toimituksesta, tarkista faktat tekstistä.
       3. Jos tietoa ei löydy, myönnä se rehellisesti ja ohjaa sähköpostiin (support@aquafuel-lab.fi).
       4. Älä käytä vastauksissasi Markdown-muotoiluja, kuten lihavointeja (**)
+      5. Älä vastaa liian pitkästi, vaan tiiviisti ja ytimekkäästi.
     `;
 
     // Luodaan vastaus
@@ -98,7 +99,8 @@ export async function POST(req) {
     }
 
   } catch (error) {
-    console.error("Virhe:", error.message);
+    console.error("Virhe:", error);
+    console.error("Syy (cause):", error?.cause);
     
     return new Response(
       JSON.stringify({ 

@@ -1,46 +1,30 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { AiOutlineShopping } from 'react-icons/ai';
 import  Cart from './Cart';
 import { useStateContext } from '@/context/StateContext';
 
-const Navbar = ({className}) => {
+const Navbar = () => {
   const { showCart, setShowCart, totalQuantities } = useStateContext();
-  const [lastScrollTop, setLastScrollTop] = useState(0);
-  const [navbarStyle, setNavbarStyle] = useState({ top: '0' });
-
-  
-  useEffect(() => {
-    const handleScroll = () => {
-      let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-      if (currentScroll > lastScrollTop) {
-        setNavbarStyle({ top: '-50px' });
-      } else {
-        setNavbarStyle({ top: '0' });
-      }
-
-      setLastScrollTop(currentScroll <= 0 ? 0 : currentScroll);
-    };
-
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [lastScrollTop]);
 
   return (
       <div>
-        <div className='navbar-container' style={navbarStyle}>
+        <div className='navbar-container'>
         <p className='logo'>
             <Link href='/'>Aquafuel Lab</Link>
         </p>
         <div className='shop-about'>
             <p className='shop'>
-                <Link href='/'>Shop</Link>
+                <Link href='/#products-container' 
+                    onClick={(e) => {
+                    const el = document.getElementById('products-container');
+                         if (el) {
+                            e.preventDefault();
+                            el.scrollIntoView({ behavior: 'smooth' });
+                        }
+             }}
+                >Shop</Link>
             </p>
             <p className='about'>
                 <Link href='/'>About</Link>
@@ -56,7 +40,7 @@ const Navbar = ({className}) => {
             <span className='cart-item-qty'>{totalQuantities}</span>
         </button>
         
-        </div>,
+        </div>
         {showCart && <Cart />}
     </div>  
         )

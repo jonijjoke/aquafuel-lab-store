@@ -1,3 +1,4 @@
+'use client';
 import React from 'react'
 import Link from 'next/link'
 
@@ -17,9 +18,15 @@ const FooterBanner = ({ footerBanner: { discount, largeText1, largeText2, saleTi
                 <p>{smallText}</p>
                 <h3>{midText}</h3>
                 <p>{desc}</p>
-                <Link href={``}>
-                    <button type='button'>{buttonText}</button>
-                </Link>
+                    <button
+                        type='button'
+                        onClick={() =>
+                            document.getElementById('products-container')?.scrollIntoView({ behavior: 'smooth' })
+                        }
+                    >
+                        {buttonText}
+                    </button>
+                
             </div>
                 <img
                     src={urlFor(image2).url()}
