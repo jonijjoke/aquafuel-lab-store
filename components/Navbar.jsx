@@ -16,7 +16,15 @@ const Navbar = () => {
         </p>
         <div className='shop-about'>
             <p className='shop'>
-                <Link href='/'>Shop</Link>
+                <Link href='/#products-container' 
+                    onClick={(e) => {
+                    const el = document.getElementById('products-container');
+                         if (el) {
+                            e.preventDefault();
+                            el.scrollIntoView({ behavior: 'smooth' });
+                        }
+             }}
+                >Shop</Link>
             </p>
             <p className='about'>
                 <Link href='/'>About</Link>

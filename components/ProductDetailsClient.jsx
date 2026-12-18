@@ -10,7 +10,12 @@ import Navbar from './Navbar';
 const ProductDetailsClient = ({ product, products }) => {
     const { image, name, details, price } = product;
     const [index, setIndex] = useState(0);
-    const { decQty, incQty, qty, setQty, onAdd } = useStateContext();
+    const { decQty, incQty, qty, setQty, onAdd, setShowCart } = useStateContext();
+
+    const handleBuyNow = () => {
+        onAdd(product, qty);
+        setShowCart(true);
+    };
 
     useEffect(() => {
         setQty(1);
@@ -72,7 +77,7 @@ const ProductDetailsClient = ({ product, products }) => {
             <button className='add-to-cart' type='button' onClick={() => onAdd(product, qty)}>
                 Add to Cart
             </button>
-            <button className='buy-now' type='button' onClick={null}>
+            <button className='buy-now' type='button' onClick={handleBuyNow}>
                 Buy Now
             </button>
             </div>

@@ -25,7 +25,7 @@ const Home = async () => {
       <p></p>
     </div>
 
-    <div className="products-container">
+    <div id="products-container" className="products-container">
       {products?.map((product) => <Product key={product._id} product={product} />)}
     </div>
 

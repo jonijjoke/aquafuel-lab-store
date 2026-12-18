@@ -150,7 +150,7 @@ input {
   text-align: center;
 }
 
-.hero-banner-container {
+.hero-banner-container  {
   position: relative;
   isolation: isolate;
   min-height: clamp(520px, 82vh, 820px);
@@ -316,6 +316,7 @@ input {
     radial-gradient(900px 280px at 100% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
     linear-gradient(135deg, #0e7490 0%, #155e75 58%, #0f3d4c 100%);
   overflow: hidden;
+  margin-top: clamp(80px, 12vw, 180px);
 }
 
 .banner-desc {
@@ -984,4 +985,10 @@ input {
     width: 54px;
     height: 54px;
   }
+
+  html { 
+    scroll-behavior: smooth; 
+}
+
+  
 }
