@@ -21,7 +21,7 @@ export default async function Return({ searchParams }) {
 
   if (status === 'complete') {
     return (
-      <section id="success">
+      <section id="success" className="order-return">
         <p>
           We appreciate your business! A confirmation email will be sent to{' '}
           {customerEmail}. If you have any questions, please email{' '}

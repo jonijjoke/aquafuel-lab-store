@@ -14,14 +14,6 @@ const HeroBanner = ({ heroBanner }) => {
 
   return (
     <div className='hero-banner-container'>
-      
-            {/*<div className='text-container'>
-                <h1>{heroBanner.largeText1}</h1>
-                <p className='beats-solo'>{heroBanner.smallText}</p>
-                <h3></h3>
-                
-            </div>*/}
-        {}
         <Navbar />
         <div className='hero-image-wrapper'>    
             <img
@@ -30,18 +22,15 @@ const HeroBanner = ({ heroBanner }) => {
             className="hero-banner-image"
             />
         </div>
-
-        {/*<div>
-            <Link href={`/product/${heroBanner.product}`}>
-                <button type='button'>{heroBanner.buttonText}</button>
-            </Link>
-        
-                <div className='desc'>
-                    <h5></h5>
-                    <p></p>
-                </div>
-                
-        </div>*/}
+        <div className='text-container'>
+            {heroBanner.smallText ? <p className='hero-kicker'>{heroBanner.smallText}</p> : null}
+            {heroBanner.largeText1 ? <h1>{heroBanner.largeText1}</h1> : null}
+            {heroBanner.buttonText ? (
+                <Link href={heroBanner.product ? `/product/${heroBanner.product}` : '/'}>
+                    <button type='button'>{heroBanner.buttonText}</button>
+                </Link>
+            ) : null}
+        </div>
       
     </div>
   )

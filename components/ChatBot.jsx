@@ -58,44 +58,22 @@ export default function ChatBot() {
   // Tyylit
   const styles = {
     container: {
-      position: 'fixed',
-      bottom: '24px',
-      right: '24px',
-      zIndex: 99999,
-      fontFamily: 'sans-serif',
+      fontFamily: 'inherit',
     },
     button: {
-      width: '64px',
-      height: '64px',
-      backgroundColor: '#0066FF',
-      borderRadius: '50%',
-      boxShadow: '0 8px 30px rgba(0,102,255,0.4)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       color: 'white',
-      fontSize: '30px',
-      border: 'none',
-      cursor: 'pointer',
+      transform: isHovered ? 'scale(1.06)' : 'scale(1)',
       transition: 'transform 0.2s',
-      transform: isHovered ? 'scale(1.1)' : 'scale(1)',
     },
     window: {
-      width: '350px', 
-      maxWidth: '90vw',
-      height: '550px',
-      maxHeight: '80vh',
       backgroundColor: 'white',
-      borderRadius: '20px',
-      boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-      border: '1px solid #e5e7eb',
     },
     header: {
       padding: '20px',
-      backgroundColor: '#0066FF',
+      backgroundColor: '#0e7490',
       color: 'white',
       display: 'flex',
       justifyContent: 'space-between',
@@ -116,7 +94,7 @@ export default function ChatBot() {
       maxWidth: '85%',
       fontSize: '14px',
       lineHeight: '1.5',
-      backgroundColor: role === 'user' ? '#0066FF' : 'white',
+      backgroundColor: role === 'user' ? '#0e7490' : 'white',
       color: role === 'user' ? 'white' : '#333',
       border: role === 'user' ? 'none' : '1px solid #e5e7eb',
       alignSelf: role === 'user' ? 'flex-end' : 'flex-start',
@@ -141,7 +119,7 @@ export default function ChatBot() {
       color: '#000',
     },
     sendButton: {
-      backgroundColor: '#0066FF',
+      backgroundColor: '#0e7490',
       color: 'white',
       border: 'none',
       borderRadius: '12px',
@@ -152,10 +130,11 @@ export default function ChatBot() {
   };
 
   return (
-    <div style={styles.container}>
+    <div className="chat-root" style={styles.container}>
       {!isOpen ? (
         <button 
           onClick={() => setIsOpen(true)} 
+          className="chat-fab"
           style={styles.button}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -163,7 +142,7 @@ export default function ChatBot() {
           💬
         </button>
       ) : (
-        <div style={styles.window}>
+        <div className="chat-window" style={styles.window}>
           
           <div style={styles.header}>
             <div>
@@ -193,7 +172,7 @@ export default function ChatBot() {
             ))}
             
             {isLoading && (
-              <div style={{ alignSelf: 'flex-start', marginLeft: '10px', fontSize: '12px', color: '#0066FF' }}>
+              <div style={{ alignSelf: 'flex-start', marginLeft: '10px', fontSize: '12px', color: '#0e7490' }}>
                 AquaFuel kirjoittaa...
               </div>
             )}
