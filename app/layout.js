@@ -31,9 +31,10 @@ export default function RootLayout({ children }) {
             <Layout>
             {children}
             </Layout>
-          </StateContext>
+          
           <Toaster />
           <ChatBot />
+        </StateContext>
       </body>
     </html>
   );
