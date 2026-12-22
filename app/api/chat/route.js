@@ -34,7 +34,7 @@ function getMessageText(message) {
 
 function getContextFromTextFile() {
   try {
-    const filePath = path.join(process.cwd(), 'aquafuel-lab-tiedot.txt');
+    const filePath = path.join(process.cwd(), 'docs', 'aquafuel-lab-tiedot.txt');
     if (!fs.existsSync(filePath)) {
       console.warn('Tiedostoa ei löytynyt:', filePath);
       return '';
